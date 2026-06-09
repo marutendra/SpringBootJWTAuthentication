@@ -12,4 +12,5 @@ public class UserEntity {
     @Id
     String username;
     String password;
+    String role;
 }

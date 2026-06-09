@@ -1,8 +1,12 @@
 package com.SpringSecurity.SpringSecurity.Configuration;
 
+import com.SpringSecurity.SpringSecurity.Userservice.JwtFilter;
+import com.SpringSecurity.SpringSecurity.Userservice.JwtService;
 import com.SpringSecurity.SpringSecurity.Userservice.UserService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.ProviderManager;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
@@ -14,22 +18,32 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+
 @Configuration
 @EnableWebSecurity
 public class SpringSecurityConfigurations {
-
+    @Autowired
+     JwtFilter jwtFilter;
     @Bean
     public SecurityFilterChain basicAuth(HttpSecurity http) throws Exception {
-        http
+
+        http .csrf(csrf->csrf.disable())
                 .authorizeHttpRequests(auth->
-                        auth.requestMatchers("/security/saveuser")
-                                .permitAll().anyRequest()
-                                .authenticated()).httpBasic(Customizer.withDefaults());
+                        auth.requestMatchers("/security/**")
+                                .permitAll()
+                                .requestMatchers(HttpMethod.POST,"/rooms")
+                                .hasRole("ADMIN" )
+                                .requestMatchers(HttpMethod.GET,"/rooms/clean")
+                                .hasAnyRole("ADMIN", "STAFF")
+                                .requestMatchers(HttpMethod.GET ,"rooms/fetch")
+                                .hasAnyRole("ADMIN","STAFF","GUEST")
+                                .anyRequest()
+                                .authenticated())
+                .addFilterBefore(jwtFilter , UsernamePasswordAuthenticationFilter.class);
         return http.build();
 
     }
-
-
     @Bean
     public UserDetailsService userDetailsService(){
         return new UserService();
@@ -45,7 +59,6 @@ public class SpringSecurityConfigurations {
     @Bean
     public PasswordEncoder passwordEncoder(){
         return new BCryptPasswordEncoder();
-
     }
 
 
