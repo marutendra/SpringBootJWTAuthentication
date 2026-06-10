@@ -11,6 +11,7 @@ import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.ProviderManager;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.Customizer;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.authentication.PasswordEncoderParser;
@@ -22,6 +23,7 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 
 @Configuration
 @EnableWebSecurity
+@EnableMethodSecurity
 public class SpringSecurityConfigurations {
     @Autowired
      JwtFilter jwtFilter;
@@ -32,12 +34,12 @@ public class SpringSecurityConfigurations {
                 .authorizeHttpRequests(auth->
                         auth.requestMatchers("/security/**")
                                 .permitAll()
-                                .requestMatchers(HttpMethod.POST,"/rooms")
-                                .hasRole("ADMIN" )
-                                .requestMatchers(HttpMethod.GET,"/rooms/clean")
-                                .hasAnyRole("ADMIN", "STAFF")
-                                .requestMatchers(HttpMethod.GET ,"rooms/fetch")
-                                .hasAnyRole("ADMIN","STAFF","GUEST")
+//                                .requestMatchers(HttpMethod.POST,"/rooms")
+//                                .hasRole("ADMIN" )
+//                                .requestMatchers(HttpMethod.GET,"/rooms/clean")
+//                                .hasAnyRole("ADMIN", "STAFF")
+//                                .requestMatchers(HttpMethod.GET ,"rooms/fetch")
+//                                .hasAnyRole("ADMIN","STAFF","GUEST")
                                 .anyRequest()
                                 .authenticated())
                 .addFilterBefore(jwtFilter , UsernamePasswordAuthenticationFilter.class);

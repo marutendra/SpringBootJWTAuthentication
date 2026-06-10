@@ -1,9 +1,6 @@
 package com.SpringSecurity.SpringSecurity.Controller;
 
-import com.SpringSecurity.SpringSecurity.Userservice.AuthRequest;
-import com.SpringSecurity.SpringSecurity.Userservice.JwtService;
-import com.SpringSecurity.SpringSecurity.Userservice.UserEntity;
-import com.SpringSecurity.SpringSecurity.Userservice.UserRepository;
+import com.SpringSecurity.SpringSecurity.Userservice.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -31,7 +28,7 @@ public class ConrollerClass {
   @GetMapping("/saveuser")
     public void saveuserandapssword( @RequestParam String username,
                                      @RequestParam String password,
-                                      @RequestParam String role ){
+                                      @RequestParam Role role ){
       UserEntity entity = new UserEntity();
       entity.setUsername(username);
       entity.setPassword(passwordEncoder.encode(password));
