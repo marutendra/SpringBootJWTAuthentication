@@ -6,7 +6,7 @@ This repository contains my implementation of JWT authentication and authorizati
 
 * User registration and login
 * JWT token generation and validation
-* Role-based authorization (ADMIN, STAFF, GUEST)
+* Role-based authorization  (ADMIN, STAFF, GUEST)
 * Permission-based access using hasAuthority() and @PreAuthorize
 * Roles and permissions defined using enums
 * MongoDB integration with Spring Data MongoDB
